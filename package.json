@@ -1,0 +1,45 @@
+{
+  "name": "@openlibsdev/schematic-editor",
+  "version": "1.0.0",
+  "description": "Electrical schematics on top of diagram-editor: components with designators and values, nets, buses, power, ERC, bill of materials, GOST and ISO frames, SPICE and KiCad netlists, KiCad import and export, simulation.",
+  "type": "module",
+  "main": "./src/schematic-editor.js",
+  "module": "./src/schematic-editor.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./src/schematic-editor.js"
+    }
+  },
+  "files": [
+    "src",
+    "index.d.ts",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node scripts/check.mjs"
+  },
+  "keywords": [
+    "openlibs",
+    "esm",
+    "browser",
+    "schematic",
+    "editor"
+  ],
+  "license": "MIT",
+  "author": "OpenLibsDev",
+  "homepage": "https://openlibs.dev/en/app/schematic-editor/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OpenLibsDev/schematic-editor.git"
+  },
+  "bugs": {
+    "url": "https://github.com/OpenLibsDev/schematic-editor/issues"
+  },
+  "dependencies": {
+    "@openlibsdev/diagram-editor": "^1.0.0"
+  }
+}
