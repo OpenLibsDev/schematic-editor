@@ -1,4 +1,4 @@
-// Type definitions for @openlibsdev/schematic-editor 1.0.0
+// Type definitions for @openlibsdev/schematic-editor 1.0.1
 // Generated from the library's own exports by tools/build_repos.py. Documentation: https://openlibs.dev/en/lib/schematic-editor/
 /** Electrical schematics on top of diagram-editor: components with designators and values, nets, buses, power, ERC, bill of materials, GOST and ISO frames, SPICE and KiCad netlists, KiCad import and export, simulation. */
 declare const SchematicEditor: {

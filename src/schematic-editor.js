@@ -24,7 +24,7 @@
  */
 import DiagramEditor from "@openlibsdev/diagram-editor";
 
-const APP = { name: "Schematic-Editor", version: "1.0.0", created: "2026-11-16" };
+const APP = { name: "Schematic-Editor", version: "1.0.1", created: "2026-11-16" };
 const D = DiagramEditor;
 
 /* ===== reference designators =====
