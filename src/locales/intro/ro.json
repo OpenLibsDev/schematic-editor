@@ -1,0 +1,4 @@
+{
+ "h1": "Editor de scheme",
+ "lead": "Desenează scheme electrice și circuite logice direct în browser: componente cu pini, fire cu frângeri și noduri, simboluri și valori, etichete de rețea și simboluri de alimentare, verificarea regulilor electrice, lista componentelor, export în PNG, SVG și PDF. De asemenea simulează circuite (ngspice și logică), desenează un chenar GOST sau ISO cu indicator și salvează scheme KiCad. Schemele rămân pe dispozitivul tău."
+}

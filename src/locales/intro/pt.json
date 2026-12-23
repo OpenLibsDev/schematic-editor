@@ -1,0 +1,4 @@
+{
+ "h1": "Editor de esquemas",
+ "lead": "Desenhe esquemas elétricos e circuitos lógicos diretamente no navegador: componentes com terminais, fios com dobras e junções, referências e valores, etiquetas de rede e símbolos de alimentação, verificação de regras elétricas, lista de componentes, exportação para PNG, SVG e PDF. Também simula circuitos (ngspice e lógica), desenha uma moldura GOST ou ISO com legenda e guarda esquemas do KiCad. Os seus esquemas ficam no seu dispositivo."
+}

@@ -1,0 +1,4 @@
+{
+ "h1": "Kapcsolásirajz-szerkesztő",
+ "lead": "Rajzoljon kapcsolási rajzokat és logikai áramköröket közvetlenül a böngészőben: alkatrészek lábakkal, vezetékek törésekkel és csomópontokkal, jelölések és értékek, hálózatcímkék és tápszimbólumok, elektromos szabályellenőrzés, alkatrészlista, exportálás PNG, SVG és PDF formátumba. Áramköröket is szimulál (ngspice és logika), GOST vagy ISO keretet rajzol szövegmezővel, és KiCad kapcsolási rajzot ment. A rajzok az eszközén maradnak."
+}

@@ -1,11 +1,12 @@
-// Type definitions for @openlibsdev/schematic-editor 1.0.1
-// Generated from the library's own exports by tools/build_repos.py. Documentation: https://openlibs.dev/en/lib/schematic-editor/
-/** Electrical schematics on top of diagram-editor: components with designators and values, nets, buses, power, ERC, bill of materials, GOST and ISO frames, SPICE and KiCad netlists, KiCad import and export, simulation. */
+// Type definitions for @openlibsdev/schematic-editor 1.1.0: the library (src/schematic-editor.js).
+// Made from the library's own exports. Documentation: https://openlibs.dev/en/lib/schematic-editor/
+
+/** Electrical schematics on top of diagram-editor: components with designators and values, nets, buses, power, ERC, bill of materials, GOST and ISO frames, SPICE and KiCad netlists, KiCad import and export, logic simulation, and the netlist and results for an analog SPICE simulator (the engine, eecircuit-engine, is loaded separately). */
 declare const SchematicEditor: {
   /** Text alignments: left, center, right. */
   readonly ALIGNS: readonly any[];
   /** Name, version and release date of the library: {name, version, created}. */
-  readonly APP: Record<string, any>;
+  readonly APP: { readonly name: string; readonly version: string; readonly created?: string; readonly [key: string]: any };
   /** Line end markers: arrows, triangles, diamonds, circle and the ER crow's-foot ends. */
   readonly ARROWS: readonly any[];
   /** Height of a container's title band, in pixels. */
@@ -220,6 +221,8 @@ declare const SchematicEditor: {
   readonly order: (d?: any, ids?: any, how?: any) => any;
   /** Right-angle polyline from one point through via points to another, leaving and entering along the given sides. */
   readonly orthoThrough: (a?: any, sa?: any, vias?: any, b?: any, sb?: any) => any;
+  /** The page’s picture (page.image: {src, fit: cover|contain|stretch|tile, opacity}) as SVG elements filling the given area, to put under the drawing in your own SVG; "" when there is none. toSVG, toCanvas and toBlob draw it themselves. */
+  readonly pageImageMarkup: (d?: any, box?: any, id?: any) => any;
   /** JSON → project. */
   readonly parse: (data?: any) => any;
   /** A project from a file: ours (JSON) or KiCad's (.kicad_sch). */

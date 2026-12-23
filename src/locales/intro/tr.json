@@ -1,0 +1,4 @@
+{
+ "h1": "Şema düzenleyici",
+ "lead": "Elektrik şemalarını ve mantık devrelerini doğrudan tarayıcınızda çizin: bacaklı bileşenler, kırılımlı ve düğümlü kablolar, kodlar ve değerler, ağ etiketleri ve güç sembolleri, elektriksel kural denetimi, parça listesi, PNG, SVG ve PDF olarak dışa aktarma. Ayrıca devreleri simüle eder (ngspice ve mantık), antetli GOST ya da ISO çerçevesi çizer ve KiCad şemaları kaydeder. Şemalarınız cihazınızda kalır."
+}

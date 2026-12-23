@@ -1,10 +1,15 @@
-# SchematicEditor
+# Schematic editor
 
-**Electrical schematics on top of diagram-editor: components with designators and values, nets, buses, power, ERC, bill of materials, GOST and ISO frames, SPICE and KiCad netlists, KiCad import and export, simulation.**
+**Electrical schematics on top of diagram-editor: components with designators and values, nets, buses, power, ERC, bill of materials, GOST and ISO frames, SPICE and KiCad netlists, KiCad import and export, logic simulation, and the netlist and results for an analog SPICE simulator (the engine, eecircuit-engine, is loaded separately).**
 
-[Live demo](https://openlibs.dev/en/app/schematic-editor/) · [Documentation](https://openlibs.dev/en/lib/schematic-editor/) · [npm](https://www.npmjs.com/package/@openlibsdev/schematic-editor) · [All packages of @openlibsdev](https://www.npmjs.com/org/openlibsdev) · [All OpenLibs libraries](https://openlibs.dev/en/lib/)
+[Live app](https://openlibs.dev/en/app/schematic-editor/) · [Documentation](https://openlibs.dev/en/lib/schematic-editor/) · [Demo page](demo/index.html) · [npm](https://www.npmjs.com/package/@openlibsdev/schematic-editor) · [All OpenLibs libraries](https://openlibs.dev/en/lib/)
 
-An ES module without a UI, the engine of the free [Schematic editor app](https://openlibs.dev/en/app/schematic-editor/) on OpenLibs. It runs in the browser; files are processed locally and are not uploaded anywhere. The library has no interface texts, so the language of your UI is up to you.
+`@openlibsdev/schematic-editor` is the code of the free [Schematic editor](https://openlibs.dev/en/app/schematic-editor/) app on OpenLibs, in two parts:
+
+- **the library** — `import SchematicEditor from "@openlibsdev/schematic-editor"`: an ES module with no interface and no texts, for your own UI;
+- **the app** — `import { init } from "@openlibsdev/schematic-editor/ui"`: the same app as on openlibs.dev, with its HTML template, styles, texts in 29 languages and a light and a dark theme, built on [App-Kit](https://github.com/OpenLibsDev/app-kit).
+
+It runs in the browser: files are processed on the device and are not uploaded anywhere. Free, no sign-up.
 
 ## Install
 
@@ -12,35 +17,15 @@ An ES module without a UI, the engine of the free [Schematic editor app](https:/
 npm install @openlibsdev/schematic-editor
 ```
 
-```js
-import SchematicEditor from "@openlibsdev/schematic-editor";
+The app also needs `@openlibsdev/app-kit`, `bootstrap`, `chart.js`, `jspdf` and `jszip`:
+
+```sh
+npm install @openlibsdev/app-kit bootstrap chart.js jspdf jszip
 ```
 
-Or straight in a page, without a build step (jsDelivr resolves the dependencies):
+Or install nothing: the import maps below load everything from jsDelivr.
 
-```html
-<script type="module">
-  import SchematicEditor from "https://cdn.jsdelivr.net/npm/@openlibsdev/schematic-editor@1.0.1/+esm";
-</script>
-```
-
-### Files loaded at run time
-
-The library loads some files only when they are needed (`@imagemagick/magick-wasm/magick.wasm`, `google-fonts/`, `dejavu-fonts/`). It finds them through the page's import map, so add these entries (or point them at your own copies):
-
-```html
-<script type="importmap">
-{
-  "imports": {
-    "@imagemagick/magick-wasm/magick.wasm": "https://cdn.jsdelivr.net/npm/@imagemagick/magick-wasm@0.0.35/dist/magick.wasm",
-    "google-fonts/": "https://fonts.googleapis.com/",
-    "dejavu-fonts/": "https://cdn.jsdelivr.net/npm/dejavu-fonts-ttf@2.37.3/ttf/"
-  }
-}
-</script>
-```
-
-## Usage
+## The library
 
 ```js
 import SchematicEditor from "@openlibsdev/schematic-editor";
@@ -53,27 +38,35 @@ console.log(SchematicEditor.erc(p));                 // [{ level, code, page, id
 const spice = SchematicEditor.spiceNetlist(p);
 ```
 
-## API
+Without a build step:
 
-- `SchematicEditor.createProject()` — Creates a schematic project.
-- `SchematicEditor.addComponent(x, d, type, px, py, props)` — Adds a component with the next designator and a default value.
-- `SchematicEditor.addEdge(d, from, to, props)` — Connects pins with a wire.
-- `SchematicEditor.renumber(x, style)` — Renumbers designators by position (GOST or IEC style).
-- `SchematicEditor.nets(x)` — Electrical nets of the schematic: {nets: [{name, pins, wires, labels, power}], byEdge, byPin}.
-- `SchematicEditor.erc(x)` — Electrical rules check: a list of problems.
-- `SchematicEditor.bomGrouped(x)` — Bill of materials grouped by value.
-- `SchematicEditor.pe3Rows(x, opts)` — Rows of the GOST list of elements (PE3).
-- `SchematicEditor.spiceNetlist(x, opts)` — SPICE netlist.
-- `SchematicEditor.kicadNetlist(x, opts)` — KiCad netlist.
-- `SchematicEditor.kicadSchematic(x, opts)` — Schematic in KiCad .kicad_sch format.
-- `SchematicEditor.kicadImport(input, opts)` — Opens a KiCad schematic.
-- `SchematicEditor.simNetlist(x, analysis)` — Netlist for the built-in simulator.
-- `SchematicEditor.logicModel(x)` — Model for logic simulation.
-- `SchematicEditor.toSVG(d, opts)` — Schematic as SVG.
-- `SchematicEditor.toBlob(d, format, opts)` — Schematic as a file.
-- `SchematicEditor.serialize(x)` — Project → JSON.
-- `SchematicEditor.parse(data)` — JSON → project.
-- `SchematicEditor.PARTS` — Component library.
+```html
+<script type="module">
+  import SchematicEditor from "https://cdn.jsdelivr.net/npm/@openlibsdev/schematic-editor@1.1.0/+esm";
+</script>
+```
+
+### Files loaded at run time
+
+Some files are loaded only when they are needed (`@imagemagick/magick-wasm`, `@imagemagick/magick-wasm/magick.wasm`, `dejavu-fonts/`, `google-fonts/`, `imagetracerjs`, `jspdf`). The library finds them through the page's import map, so add these entries (or point them at your own copies):
+
+```html
+<script type="importmap">
+{
+  "imports": {
+    "@imagemagick/magick-wasm": "https://cdn.jsdelivr.net/npm/@imagemagick/magick-wasm@0.0.35/dist/index.js",
+    "@imagemagick/magick-wasm/magick.wasm": "https://cdn.jsdelivr.net/npm/@imagemagick/magick-wasm@0.0.35/dist/magick.wasm",
+    "dejavu-fonts/": "https://cdn.jsdelivr.net/npm/dejavu-fonts-ttf@2.37.3/ttf/",
+    "google-fonts/": "https://fonts.googleapis.com/",
+    "imagetracerjs": "https://cdn.jsdelivr.net/npm/imagetracerjs@1.2.6/+esm",
+    "jspdf": "https://cdn.jsdelivr.net/npm/jspdf@4.2.1/+esm"
+  }
+}
+</script>
+```
+
+### API
+
 - `SchematicEditor.ALIGNS` — Text alignments: left, center, right.
 - `SchematicEditor.APP` — Name, version and release date of the library: {name, version, created}.
 - `SchematicEditor.ARROWS` — Line end markers: arrows, triangles, diamonds, circle and the ER crow's-foot ends.
@@ -94,6 +87,7 @@ const spice = SchematicEditor.spiceNetlist(p);
 - `SchematicEditor.MM` — Pixels per millimetre on a sheet (4).
 - `SchematicEditor.NODE_DEFAULTS` — Default properties of a new shape: text, fill, opacity, border, font, alignment.
 - `SchematicEditor.PAGE_DEFAULTS` — Default page settings: background, transparency, grid, snapping, grid size, margin, junction dots.
+- `SchematicEditor.PARTS` — Component library.
 - `SchematicEditor.PIN_SIDES` — Sides a pin of an own symbol can be on: left, right, top, bottom.
 - `SchematicEditor.PIN_TYPES` — Electrical pin types: passive, input, output, bidirectional, power in, power out, not connected.
 - `SchematicEditor.POWER` — Power symbols and the net name each one gives: VCC, VDD, GND, GNDA, Earth.
@@ -109,12 +103,15 @@ const spice = SchematicEditor.spiceNetlist(p);
 - `SchematicEditor.TB_FIELDS` — Fields of the title block: title, document name and number, organisation, signatures, date, scale, …
 - `SchematicEditor.TEMPLATES` — Ready circuits: LED with a switch, transistor switch, half adder, amplifiers, power supply, RC filter, multivibrator, rectifier, latch, relay driver, ATtiny blink and more.
 - `SchematicEditor.addBend(d, e, x, y)` — Adds a bend where the line passes near a point; returns its index, or -1.
+- `SchematicEditor.addComponent(x, d, type, px, py, props)` — Adds a component with the next designator and a default value.
+- `SchematicEditor.addEdge(d, from, to, props)` — Connects pins with a wire.
 - `SchematicEditor.addNode(d, type, x, y, props)` — Adds a shape at a point.
 - `SchematicEditor.addPowerUnit(x, d, n)` — Places the power unit of a multi-unit part next to the node when it is not placed yet; returns it.
 - `SchematicEditor.addSymbol(x, def)` — Adds an own symbol definition to the project; returns its type.
 - `SchematicEditor.align(d, ids, how)` — Aligns items.
 - `SchematicEditor.anchor(n, side)` — Point in the middle of a side of a shape's outline (taking rotation into account).
 - `SchematicEditor.assignRef(x, n, style)` — Gives a component a designator (and a default value when it has none).
+- `SchematicEditor.bomGrouped(x)` — Bill of materials grouped by value.
 - `SchematicEditor.bounds(d, ids)` — Box around the given items (or all of them); null for an empty diagram.
 - `SchematicEditor.busMembers(name)` — Signals a bus name stands for: "D[0..7]" → D0…D7, "{SDA SCL}" → SDA, SCL; null when it is not a bus name.
 - `SchematicEditor.buses(x)` — Buses of a project: [{page, edge, name, members, used}].
@@ -122,6 +119,7 @@ const spice = SchematicEditor.spiceNetlist(p);
 - `SchematicEditor.components(x)` — Components of a project, one row per designator, sorted (R1, R2, R10).
 - `SchematicEditor.contents(d, c)` — Shapes lying inside a container.
 - `SchematicEditor.createDiagram()` — Creates an empty diagram.
+- `SchematicEditor.createProject()` — Creates a schematic project.
 - `SchematicEditor.cssFont(it)` — CSS font string of an item (style, weight, size, family).
 - `SchematicEditor.decorationBox(d)` — Box of the page decoration (for example a drawing frame) set with setDecorations, or null.
 - `SchematicEditor.dipPins(n)` — Pins of a DIP package: 1…n/2 down the left side, the rest up the right side.
@@ -132,6 +130,7 @@ const spice = SchematicEditor.spiceNetlist(p);
 - `SchematicEditor.edgeAt(d, x, y, tol)` — The topmost line passing near a point, or null.
 - `SchematicEditor.edgeEnds(d, e)` — Where a line really ends: [start, end], each with point, side, pin and whether it is free.
 - `SchematicEditor.electricShape(W, H, o)` — Makes an electrical symbol shape from its size and drawing (lines, pins, label place), for registerShape.
+- `SchematicEditor.erc(x)` — Electrical rules check: a list of problems.
 - `SchematicEditor.exportBox(d, ids)` — Area to export: the given items with their outside labels, or the whole diagram with its decoration.
 - `SchematicEditor.extract(d, ids)` — Copies a part of a diagram (shapes and the lines between them) as a piece to insert elsewhere.
 - `SchematicEditor.fieldColumns(x)` — Columns of a parts list: the standard fields, then the own field names in use.
@@ -149,6 +148,9 @@ const spice = SchematicEditor.spiceNetlist(p);
 - `SchematicEditor.isComponent(n)` — Whether a node is a component (has a designator), not a wire, label or drawing.
 - `SchematicEditor.itemsInRect(d, box)` — Ids of the shapes and lines entirely inside a rectangle.
 - `SchematicEditor.junctions(d)` — Points where junction dots are drawn (T joints and crossings of three or more wires).
+- `SchematicEditor.kicadImport(input, opts)` — Opens a KiCad schematic.
+- `SchematicEditor.kicadNetlist(x, opts)` — KiCad netlist.
+- `SchematicEditor.kicadSchematic(x, opts)` — Schematic in KiCad .kicad_sch format.
 - `SchematicEditor.labelName(n)` — Net name of a label or power symbol.
 - `SchematicEditor.labelPlace(n)` — Where the outside label of a symbol goes: below, above or to the right.
 - `SchematicEditor.labelText(n)` — Text of a symbol's label: designator, value and text, one per line.
@@ -157,13 +159,15 @@ const spice = SchematicEditor.spiceNetlist(p);
 - `SchematicEditor.listNamedColors(lang)` — Lists the named colors with their names in the given language.
 - `SchematicEditor.loadFonts(d)` — Loads the font files of every family the diagram uses, so drawing and measuring use the real fonts.
 - `SchematicEditor.loadImages(d)` — Loads every picture of the diagram before drawing.
+- `SchematicEditor.logicModel(x)` — Model for logic simulation.
 - `SchematicEditor.logicSettle(model, st)` — Settles the logic circuit at a moment: steps until nothing changes; flip-flops switch on rising clock edges.
 - `SchematicEditor.logicState(model, prev)` — State of the logic simulation: outputs, clocks and time (continuing from the previous state).
-- `SchematicEditor.markup(d, opts)` — The diagram as SVG elements without the `<svg>` around them (to put into your own SVG).
+- `SchematicEditor.markup(d, opts)` — The diagram as SVG elements without the <svg> around them (to put into your own SVG).
 - `SchematicEditor.move(d, ids, dx, dy)` — Moves items.
 - `SchematicEditor.moveSegment(d, e, k, dx, dy)` — Moves one segment of a line as it is drawn by (dx, dy).
 - `SchematicEditor.namedColorTexts(lang)` — Labels of the color field in the given language (the texts of the color picker), English for a missing language.
 - `SchematicEditor.nearestPin(n, x, y, toward)` — Index of the pin of a shape nearest to a point, or -1.
+- `SchematicEditor.nets(x)` — Electrical nets of the schematic: {nets: [{name, pins, wires, labels, power}], byEdge, byPin}.
 - `SchematicEditor.nextLabel(x)` — Name for a new net label: NET1, NET2, … (the first one not used in the project).
 - `SchematicEditor.nextRef(x, prefix)` — Next free designator for a prefix in the whole project: R1, R2, …
 - `SchematicEditor.nodeAt(d, x, y, pad)` — The topmost shape under a point (a container only on its title band and border).
@@ -172,7 +176,10 @@ const spice = SchematicEditor.spiceNetlist(p);
 - `SchematicEditor.normalizeSymbol(def)` — Checks an own symbol definition and fills in what is missing.
 - `SchematicEditor.order(d, ids, how)` — Changes the drawing order of shapes: front, back, forward, backward.
 - `SchematicEditor.orthoThrough(a, sa, vias, b, sb)` — Right-angle polyline from one point through via points to another, leaving and entering along the given sides.
+- `SchematicEditor.pageImageMarkup(d, box, id)` — The page’s picture (page.image: {src, fit: cover|contain|stretch|tile, opacity}) as SVG elements filling the given area, to put under the drawing in your own SVG; "" when there is none. toSVG, toCanvas and toBlob draw it themselves.
+- `SchematicEditor.parse(data)` — JSON → project.
 - `SchematicEditor.parseAny(data)` — A project from a file: ours (JSON) or KiCad's (.kicad_sch).
+- `SchematicEditor.pe3Rows(x, opts)` — Rows of the GOST list of elements (PE3).
 - `SchematicEditor.pe3Sheets(x, opts)` — The GOST list of elements (PE3) laid out on A4 sheets with frames.
 - `SchematicEditor.pinType(type, i)` — Electrical type of a pin of a component type.
 - `SchematicEditor.pins(n)` — Pins of a shape as seen (electrical and logic symbols): [{x, y, side}].
@@ -189,10 +196,12 @@ const spice = SchematicEditor.spiceNetlist(p);
 - `SchematicEditor.remove(d, ids)` — Removes items.
 - `SchematicEditor.removeBend(e, i)` — Removes a bend of a line by its index.
 - `SchematicEditor.removeSymbol(x, type)` — Removes an own symbol definition that is not used; returns whether it was removed.
+- `SchematicEditor.renumber(x, style)` — Renumbers designators by position (GOST or IEC style).
 - `SchematicEditor.resetBends(e)` — Removes all manual bends of a line (back to automatic routing).
 - `SchematicEditor.rotate(d, ids, dir)` — Turns shapes by a quarter turn (1: clockwise, -1: counter-clockwise) around their centres.
 - `SchematicEditor.route(d, e)` — Recomputes the path of a connector.
 - `SchematicEditor.scalePath(d, sx, sy)` — Scales SVG path data (M L H V Q C A Z) by sx and sy.
+- `SchematicEditor.serialize(x)` — Project → JSON.
 - `SchematicEditor.setCornerJoins(on)` — Turns junction dots at wire corners on or off.
 - `SchematicEditor.setDecorations(fn)` — Sets a function that draws a page decoration (for example a drawing frame and title block).
 - `SchematicEditor.setFieldAll(x, type, value, name, text)` — Sets a field on every component of a type (and value); returns how many changed.
@@ -209,7 +218,9 @@ const spice = SchematicEditor.spiceNetlist(p);
 - `SchematicEditor.sheetWorkArea(sh, first)` — Where the drawing may go on a sheet: the frame without the title block.
 - `SchematicEditor.siblings(x, n)` — The other placed units of a node's package.
 - `SchematicEditor.simErrors(info, errors)` — Problems the simulator reports (convergence, singular matrix, …) as codes the editor explains.
+- `SchematicEditor.simNetlist(x, analysis)` — Netlist for the built-in simulator.
 - `SchematicEditor.snap(d, v)` — Rounds a coordinate to the grid when snapping is on.
+- `SchematicEditor.spiceNetlist(x, opts)` — SPICE netlist.
 - `SchematicEditor.spiceNumber(t)` — A number in SPICE notation or with units ("10m", "1 MHz", "4.7k") → {text, value}, or null.
 - `SchematicEditor.spiceValue(v)` — A component value → SPICE notation: "10 kΩ" → "10k", "1 MΩ" → "1Meg".
 - `SchematicEditor.splitWire(d, edgeId, x, y)` — Splits a wire at a point with a junction; returns the junction shape, or null.
@@ -222,7 +233,9 @@ const spice = SchematicEditor.spiceNetlist(p);
 - `SchematicEditor.template(name, texts, style)` — A ready circuit by template name, with your own texts, in the IEC or GOST style.
 - `SchematicEditor.textBox(n)` — Box where a shape's text is placed, with its lines and alignment.
 - `SchematicEditor.textFontData` — Data for a text and font block: the font list, loading a font style, adding a font file, the block's labels in a language and the default values.
-- `SchematicEditor.toCanvas(d, opts)` — Diagram as a `<canvas>`.
+- `SchematicEditor.toBlob(d, format, opts)` — Schematic as a file.
+- `SchematicEditor.toCanvas(d, opts)` — Diagram as a <canvas>.
+- `SchematicEditor.toSVG(d, opts)` — Schematic as SVG.
 - `SchematicEditor.ungroup(d, ids)` — Ungroups the groups of the given items; returns how many shapes left a group.
 - `SchematicEditor.unitOf(n)` — Unit of a node of a multi-unit part: {base, unit, units, multi}, or null.
 - `SchematicEditor.unitRef(n, style)` — Designator with the unit: U1A (IEC) or DD1.1 (GOST).
@@ -235,26 +248,135 @@ const spice = SchematicEditor.spiceNetlist(p);
 - `SchematicEditor.withGroups(d, ids)` — The ids plus the other members of their groups.
 - `SchematicEditor.wrapText(text, it, maxWidth)` — Splits text into lines no wider than a width (words kept whole).
 
-
 The full reference, in 29 languages: https://openlibs.dev/en/lib/schematic-editor/ · TypeScript types: `index.d.ts`.
 
+## The app
+
+The whole app in a page of yours: Bootstrap 5.3 for the look, an import map for the modules, an element where the app goes.
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Schematic editor</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "@openlibsdev/schematic-editor": "https://cdn.jsdelivr.net/npm/@openlibsdev/schematic-editor@1.1.0/src/schematic-editor.js",
+      "@openlibsdev/schematic-editor/ui": "https://cdn.jsdelivr.net/npm/@openlibsdev/schematic-editor@1.1.0/src/schematic-editor_ui.js",
+      "@openlibsdev/schematic-editor/": "https://cdn.jsdelivr.net/npm/@openlibsdev/schematic-editor@1.1.0/",
+      "@openlibsdev/diagram-editor": "https://cdn.jsdelivr.net/npm/@openlibsdev/diagram-editor@1.1.0/src/diagram-editor.js",
+      "@openlibsdev/diagram-editor/ui": "https://cdn.jsdelivr.net/npm/@openlibsdev/diagram-editor@1.1.0/src/diagram-editor_ui.js",
+      "@openlibsdev/diagram-editor/": "https://cdn.jsdelivr.net/npm/@openlibsdev/diagram-editor@1.1.0/",
+      "@openlibsdev/font-forge": "https://cdn.jsdelivr.net/npm/@openlibsdev/font-forge@1.1.0/src/font-forge.js",
+      "@openlibsdev/font-forge/ui": "https://cdn.jsdelivr.net/npm/@openlibsdev/font-forge@1.1.0/src/font-forge_ui.js",
+      "@openlibsdev/font-forge/": "https://cdn.jsdelivr.net/npm/@openlibsdev/font-forge@1.1.0/",
+      "@openlibsdev/image-forge": "https://cdn.jsdelivr.net/npm/@openlibsdev/image-forge@1.1.0/src/image-forge.js",
+      "@openlibsdev/image-forge/ui": "https://cdn.jsdelivr.net/npm/@openlibsdev/image-forge@1.1.0/src/image-forge_ui.js",
+      "@openlibsdev/image-forge/": "https://cdn.jsdelivr.net/npm/@openlibsdev/image-forge@1.1.0/",
+      "@openlibsdev/app-kit": "https://cdn.jsdelivr.net/npm/@openlibsdev/app-kit@1.0.0/src/app-kit/app-kit.js",
+      "@openlibsdev/app-kit/shared/": "https://cdn.jsdelivr.net/npm/@openlibsdev/app-kit@1.0.0/src/shared/",
+      "@imagemagick/magick-wasm": "https://cdn.jsdelivr.net/npm/@imagemagick/magick-wasm@0.0.35/dist/index.js",
+      "@imagemagick/magick-wasm/magick.wasm": "https://cdn.jsdelivr.net/npm/@imagemagick/magick-wasm@0.0.35/dist/magick.wasm",
+      "@popperjs/core": "https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/+esm",
+      "@simonwep/pickr": "https://cdn.jsdelivr.net/npm/@simonwep/pickr@1.10.2/dist/pickr.min.mjs",
+      "@simonwep/pickr/dist/themes/classic.min.css": "https://cdn.jsdelivr.net/npm/@simonwep/pickr@1.10.2/dist/themes/classic.min.css",
+      "bootstrap": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.esm.min.js",
+      "chart.js": "https://esm.sh/chart.js@4.4.1",
+      "chart.js/auto": "https://esm.sh/chart.js@4.4.1/auto",
+      "dejavu-fonts/": "https://cdn.jsdelivr.net/npm/dejavu-fonts-ttf@2.37.3/ttf/",
+      "eecircuit-engine": "https://cdn.jsdelivr.net/npm/eecircuit-engine@1.9.0/dist/eecircuit-engine.mjs",
+      "google-fonts/": "https://fonts.googleapis.com/",
+      "harfbuzzjs": "https://cdn.jsdelivr.net/npm/harfbuzzjs@1.6.4/dist/index.mjs",
+      "imagetracerjs": "https://cdn.jsdelivr.net/npm/imagetracerjs@1.2.6/+esm",
+      "jspdf": "https://cdn.jsdelivr.net/npm/jspdf@4.2.1/+esm",
+      "jszip": "https://cdn.jsdelivr.net/npm/jszip@3.10.1/+esm"
+    }
+  }
+  </script>
+</head>
+<body>
+  <main class="container py-3">
+    <div data-ol-mount></div>
+  </main>
+  <script type="module">
+    import { init } from "@openlibsdev/schematic-editor/ui";
+    const app = await init({ lang: "en" });
+  </script>
+</body>
+</html>
+```
+
+`init(options)` builds the app and resolves with it (`App` in `ui.d.ts`):
+
+- `lang` — the language of its texts, one of the 29 below; `"en"` by default;
+- `mount` — where it goes: an element or a CSS selector; by default the element with `data-ol-mount`, else the end of `<body>`;
+- `template` — the address of your own template (see below).
+
+The running app: `app.setLang("de")`, `app.log("ok", "Done")`, `app.project()` (the project as an object), `app.exportProject()`, `app.openProject(data)`, `app.t(key)` …
+
+### Language and theme
+
+The texts come in 29 languages: `ar`, `bo`, `ca`, `cs`, `de`, `en`, `es`, `eu`, `fa`, `fr`, `he`, `hi`, `hr`, `hu`, `id`, `is`, `it`, `ja`, `ko`, `pl`, `pt`, `pt-BR`, `ro`, `ru`, `sq`, `tr`, `uk`, `zh-Hans`, `zh-Hant`. Switch without a reload with `app.setLang(code)` or with the event the OpenLibs apps listen to:
+
+```js
+document.dispatchEvent(new CustomEvent("app:lang", { detail: { code: "de" } }));
+```
+
+The app sets `<html lang dir>`: Arabic, Hebrew and Persian go right to left.
+
+The light or dark look is Bootstrap's `data-bs-theme` on `<html>`. After you switch it, tell the app, so that what it draws itself (canvases, previews) follows:
+
+```js
+document.documentElement.setAttribute("data-bs-theme", "dark");
+document.dispatchEvent(new CustomEvent("app:theme", { detail: { mode: "dark", dark: true } }));
+```
+
+### The template
+
+The app's markup is `src/schematic-editor_tpl.html`: blocks (`<template data-block="name">`) that go into App-Kit's frame — the title bar, the toolbar, the "Settings" and "Result" cards, the windows. Its texts are keys (`data-i18n="key"`), filled from `src/locales/<lang>.json`.
+
+- **One block of your own**: put `<template data-block="name">…</template>` into your page; the app takes it instead of its own.
+- **A template of your own**: copy `src/schematic-editor_tpl.html`, change it, and pass its address: `init({ template: "/my/schematic-editor_tpl.html" })`.
+- **Only some blocks**: a template that builds on this one gives only the blocks it changes: `<template data-extends="@openlibsdev/schematic-editor/src/schematic-editor_tpl.html"></template>` and then its blocks (the address is found through the import map).
+
+Keep the `id` and `data-*` attributes the code uses; the classes and the layout are yours. The common styles are `src/shared/layout.css` of App-Kit (linked by the app when the page does not), its own are in `src/schematic-editor.css`.
+
+### Demo
+
+`demo/index.html` is a page with the app, a light / dark switch and a language menu. Serve the package folder and open it:
+
+```sh
+npx serve .
+# then http://localhost:3000/demo/
+```
+
+It loads the package's own files from `../src/` and the rest from jsDelivr.
 
 ## Dependencies
 
 | Package | Version | License |
 |---|---|---|
+| [@imagemagick/magick-wasm](https://github.com/dlemstra/magick-wasm) | 0.0.35 | Apache-2.0 |
+| [@popperjs/core](https://github.com/floating-ui/floating-ui) | 2.11.8 | MIT |
+| [@simonwep/pickr](https://github.com/simonwep/pickr#readme) | 1.10.2 | MIT |
+| [bootstrap](https://getbootstrap.com/) | 5.3.9 | MIT |
+| [bootstrap-icons](https://icons.getbootstrap.com/) | 1.11.3 | MIT |
+| [chart.js](https://www.chartjs.org) | 4.4.1 | MIT |
+| [dejavu-fonts-ttf](https://dejavu-fonts.github.io/) | 2.37.3 | Bitstream-Vera |
+| [eecircuit-engine](https://github.com/eelab-dev/EEcircuit-engine) | 1.9.0 | MIT |
+| [Google Fonts](https://fonts.google.com/) |  | OFL-1.1 (each font its own) |
+| [harfbuzzjs](https://www.npmjs.com/package/harfbuzzjs) |  | ? |
+| [imagetracerjs](https://github.com/jankovicsandras/imagetracerjs#readme) | 1.2.6 | Unlicense |
+| [jspdf](https://github.com/parallax/jsPDF) | 4.2.1 | MIT |
+| [jszip](https://github.com/Stuk/jszip) | 3.10.1 | (MIT OR GPL-3.0-or-later) |
 
-| `@openlibsdev/diagram-editor` | `^1.0.0` | MIT |
-
-
-Every third-party component and its license: https://openlibs.dev/en/licenses/
-
-
-## Browser support
-
-Current Chrome, Edge, Firefox and Safari (desktop and mobile). The library is an ES module and needs a browser or a bundler that resolves bare imports.
-
+Each is loaded from its own address (jsDelivr, esm.sh, unpkg or the import map you give); this package holds none of their files.
 
 ## License
 
-MIT © OpenLibsDev. Third-party dependencies keep their own licenses (listed above).
+MIT © 2026 OpenLibs team · [openlibs.dev](https://openlibs.dev)

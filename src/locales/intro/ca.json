@@ -1,0 +1,4 @@
+{
+ "h1": "Editor d’esquemes",
+ "lead": "Dibuixa esquemes elèctrics i circuits lògics directament al navegador: components amb terminals, fils amb colzes i unions, referències i valors, etiquetes de xarxa i símbols d’alimentació, comprovació de regles elèctriques, llista de components, exportació a PNG, SVG i PDF. També simula circuits (ngspice i lògica), dibuixa un marc GOST o ISO amb caixetí i desa esquemes del KiCad. Els teus esquemes es queden al teu dispositiu."
+}

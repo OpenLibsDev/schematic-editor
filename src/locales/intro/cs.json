@@ -1,0 +1,4 @@
+{
+ "h1": "Editor schémat",
+ "lead": "Kreslete elektrická schémata a logické obvody přímo v prohlížeči: součástky s vývody, vodiče se zlomy a uzly, označení a hodnoty, popisky sítí a symboly napájení, kontrolu elektrických pravidel, seznam součástek, export do PNG, SVG a PDF. Umí také simulovat obvody (ngspice a logika), kreslit rámeček GOST nebo ISO s popisovým polem a ukládat schémata pro KiCad. Schémata zůstávají ve vašem zařízení."
+}

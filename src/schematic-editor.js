@@ -14,7 +14,7 @@
  * reference and value are its node's ref and value, drawn as its label together with its text.
  *
  * Import map:
- *   "@openlibsdev/diagram-editor"  the diagram library this one builds on (it needs "@openlibsdev/font-forge", "@openlibsdev/image-forge", "jspdf" in turn)
+ *   "diagram-editor"  the diagram library this one builds on (it needs "font-forge", "image-forge", "jspdf" in turn)
  *
  * License: MIT.
  *
@@ -24,7 +24,7 @@
  */
 import DiagramEditor from "@openlibsdev/diagram-editor";
 
-const APP = { name: "Schematic-Editor", version: "1.0.1", created: "2026-11-16" };
+const APP = { name: "Schematic-Editor", version: "1.1.0", created: "2026-11-16" };
 const D = DiagramEditor;
 
 /* ===== reference designators =====
@@ -261,7 +261,6 @@ function buses(x) {
 function erc(x) {
     const ds = diagramsOf(x), out = [], N = nets(x);
     const issue = (level, code, page, ids, at, params) => out.push({ level: level, code: code, page: page, ids: ids, x: at ? Math.round(at.x * 100) / 100 : null, y: at ? Math.round(at.y * 100) / 100 : null, params: params || {} });
-    const node = (page, id) => ds[page].nodes.find((n) => n.id === id);
     const mid = (n) => ({ x: n.x + n.w / 2, y: n.y + n.h / 2 });
     // references
     const refs = {};
@@ -880,7 +879,7 @@ function fitToSheet(x) {
    opts: { labels, nameOf(type), groupOf(prefix) }. Parts in reference order, grouped by their letters (a heading for a
    group of several), equal consecutive ones in one row (R1, R2 / R3…R5) with their quantity. */
 function pe3Rows(x, opts) {
-    const rows = [], list = components(x).filter((c) => c.ref), style = styleOf(x);
+    const rows = [], list = components(x).filter((c) => c.ref);
     const letters = (r) => (REF.exec(r) || [0, r])[1];
     const groups = []; list.forEach((c) => { const g = letters(c.ref); if (!groups.length || groups[groups.length - 1].letters !== g) groups.push({ letters: g, items: [] }); groups[groups.length - 1].items.push(c); });
     const nameOf = (c, headed) => { const f = c.fields || {}, base = headed ? "" : opts.nameOf(c.type) + " "; return (base + [f.MPN, c.value].filter(Boolean).join(" ")).trim() || opts.nameOf(c.type); };
@@ -904,7 +903,7 @@ function pe3Sheets(x, opts) {
     const first = Math.floor((292 - 5 - 40 - 15) / 8), next = Math.floor((292 - 5 - 15 - 15) / 8), pages = [];
     let i = 0; while (i < rows.length || !pages.length) { const n = pages.length ? next : first; pages.push(rows.slice(i, i + n)); i += n; }
     return pages.map((part, k) => {
-        const fr = framePrims(Object.assign({}, sh, { fields: f }), k + 1, pages.length, L, k ? "2a" : "2"), P = prim(), cols = [20, 0, 110, 10, 45], x0 = 20, y0 = 5;
+        const fr = framePrims(Object.assign({}, sh, { fields: f }), k + 1, pages.length, L, k ? "2a" : "2"), P = prim(), x0 = 20, y0 = 5;
         const xs = [x0, x0 + 20, x0 + 130, x0 + 140, x0 + 185], bottom = k ? 292 - 15 : 292 - 40, rowsN = k ? next : first;
         P.line(x0, y0 + 15, x0 + 185, y0 + 15, 1); xs.slice(1, 4).forEach((xx) => P.line(xx, y0, xx, bottom, 1));
         for (let r = 1; r <= rowsN; r++) P.line(x0, y0 + 15 + r * 8, x0 + 185, y0 + 15 + r * 8, 0);
@@ -936,7 +935,7 @@ function gateFn(fn, ins) {
     return { and: and, nand: inv(and), or: or, nor: inv(or), xor: xor, xnor: inv(xor), not: inv(ins[0] === "Z" ? "X" : ins[0]), buf: ins[0] === "Z" ? "X" : ins[0] }[fn];
 }
 function logicModel(x) {
-    const N = nets(x), ds = diagramsOf(x), parent = N.nets.map((_, i) => i), devices = [], drive = {}, pull = {}, problems = [];
+    const N = nets(x), ds = diagramsOf(x), parent = N.nets.map((_, i) => i), devices = [], drive = {}, pull = {};
     const root = (i) => { while (parent[i] !== i) { parent[i] = parent[parent[i]]; i = parent[i]; } return i; };
     const net = (page, n, pin) => { const k = N.byPin[page + ":" + n.id + ":" + pin]; return k == null ? -1 : k; };
     const level = (g) => { const nm = g.powerNames[0]; if (!nm) return null; const v = powerVolts(nm); return /^(GND|GNDA|0V|Earth|VSS)$/i.test(nm) || v === 0 || (v != null && v < 0) ? 0 : 1; };
@@ -1637,7 +1636,7 @@ function kicadSchematic(x, opts) {
     const font = (size, more) => "(effects (font (size " + size + " " + size + "))" + (more || "") + ")";
     const F127 = font(1.27), HIDE = font(1.27, " hide");
     const stroke = "(stroke (width 0) (type default))";
-    const lib = {}, libOrder = [], N = nets(x), rootId = uuid(), sheetIds = ds.map((_, i) => (i ? uuid() : rootId));
+    const lib = {}, libOrder = [], rootId = uuid(), sheetIds = ds.map((_, i) => (i ? uuid() : rootId));
     const pinNo = (type, i) => { if (SYMBOLS[type]) return SYMBOLS[type].pins[i] ? SYMBOLS[type].pins[i].num : String(i + 1); const k = KICAD[type]; return String(k && k[1][i] != null ? k[1][i] : i + 1); };
     const symName = (type) => {
         if (KICAD[type]) return KICAD[type][0].split(":")[1];
@@ -2010,7 +2009,7 @@ function kicadImport(input, opts) {
     opts = opts || {};
     const files = (Array.isArray(input) ? input : [{ name: opts.name || "", text: input }]).map((f) => ({ name: f.name || "", tree: sexpr(String(f.text)) }));
     if (!files.length || files.some((f) => !Array.isArray(f.tree) || f.tree[0] !== "kicad_sch")) throw Object.assign(new Error("schematic-editor: the file is not a KiCad schematic"), { code: "notKicad" });
-    const kicad = {}, keyOf = {}, pages = []; let nk = 0, nid = 0, sheetExtra = null;
+    const kicad = {}, keyOf = {}, pages = []; let nid = 0, sheetExtra = null;
     const id = (p) => p + (++nid);
     /* the sheets: a page for every use of a file (the root first, then each sheet where it is used, in order); a sheet's
        pins and the hierarchical labels inside it become global labels named by the sheet's path ("/Power/VIN") */

@@ -1,0 +1,4 @@
+{
+ "h1": "Schaltplan-Editor",
+ "lead": "Zeichnen Sie Schaltpläne und Logikschaltungen direkt im Browser: Bauteile mit Anschlüssen, Leitungen mit Knicken und Knoten, Bezeichner und Werte, Netzlabels und Versorgungssymbole, eine elektrische Regelprüfung, eine Stückliste, Export als PNG, SVG und PDF. Außerdem simuliert er Schaltungen (ngspice und Logik), zeichnet einen GOST- oder ISO-Rahmen mit Schriftfeld und speichert KiCad-Schaltpläne. Ihre Schaltpläne bleiben auf Ihrem Gerät."
+}

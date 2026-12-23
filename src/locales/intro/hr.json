@@ -1,0 +1,4 @@
+{
+ "h1": "Uređivač shema",
+ "lead": "Crtajte električne sheme i logičke sklopove izravno u pregledniku: komponente s priključcima, žice s lomovima i čvorovima, oznake i vrijednosti, oznake mreža i simboli napajanja, provjera električnih pravila, popis komponenti, izvoz u PNG, SVG i PDF. Također simulira sklopove (ngspice i logika), crta GOST ili ISO okvir sa zaglavljem i sprema KiCad sheme. Sheme ostaju na vašem uređaju."
+}

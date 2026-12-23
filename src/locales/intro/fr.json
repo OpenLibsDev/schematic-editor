@@ -1,0 +1,4 @@
+{
+ "h1": "Éditeur de schémas",
+ "lead": "Dessinez des schémas électriques et des circuits logiques directement dans le navigateur : composants avec broches, fils avec coudes et jonctions, repères et valeurs, étiquettes de nets et symboles d’alimentation, contrôle des règles électriques, nomenclature, export en PNG, SVG et PDF. Il simule aussi les circuits (ngspice et logique), dessine un cadre GOST ou ISO avec cartouche et enregistre des schémas KiCad. Vos schémas restent sur votre appareil."
+}

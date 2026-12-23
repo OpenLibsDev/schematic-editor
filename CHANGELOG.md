@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0
+
+- New: `pageImageMarkup()`, the page’s picture as SVG elements for an SVG of your own. It needs `@openlibsdev/diagram-editor` 1.1.0.
+- The app in the package: its interface (`src/schematic-editor_ui.js`, `import { init } from "@openlibsdev/schematic-editor/ui"`), its HTML template (`src/schematic-editor_tpl.html`), styles and texts in 29 languages, a demo page (`demo/index.html`) and types (`ui.d.ts`). `init({ template })` takes a template of your own. The app is built on [`@openlibsdev/app-kit`](https://github.com/OpenLibsDev/app-kit).
+- Release notes: https://openlibs.dev/en/blog/library-updates-1-1-0/#schematic-editor
+
 ## 1.0.1
 
 - No changes in the library code: the version number follows the app on openlibs.dev, whose 1.0.1 shows the app's own name in the Journal window.

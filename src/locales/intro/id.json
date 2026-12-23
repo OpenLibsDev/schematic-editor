@@ -1,0 +1,4 @@
+{
+ "h1": "Editor skema",
+ "lead": "Gambar skema listrik dan rangkaian logika langsung di browser: komponen berkaki, kabel dengan tekukan dan sambungan, penanda dan nilai, label net dan simbol catu daya, pemeriksaan aturan listrik, daftar komponen, ekspor ke PNG, SVG, dan PDF. Aplikasi ini juga menyimulasikan rangkaian (ngspice dan logika), menggambar bingkai GOST atau ISO dengan blok judul, dan menyimpan skema KiCad. Skema Anda tetap di perangkat Anda."
+}

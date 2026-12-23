@@ -1,7 +1,7 @@
 {
   "name": "@openlibsdev/schematic-editor",
-  "version": "1.0.1",
-  "description": "Electrical schematics on top of diagram-editor: components with designators and values, nets, buses, power, ERC, bill of materials, GOST and ISO frames, SPICE and KiCad netlists, KiCad import and export, simulation.",
+  "version": "1.1.0",
+  "description": "Electrical schematics on top of diagram-editor: components with designators and values, nets, buses, power, ERC, bill of materials, GOST and ISO frames, SPICE and KiCad netlists, KiCad import and export, logic simulation, and the netlist and results for an analog SPICE simulator (the engine, eecircuit-engine, is loaded separately).",
   "type": "module",
   "main": "./src/schematic-editor.js",
   "module": "./src/schematic-editor.js",
@@ -10,11 +10,19 @@
     ".": {
       "types": "./index.d.ts",
       "import": "./src/schematic-editor.js"
-    }
+    },
+    "./ui": {
+      "types": "./ui.d.ts",
+      "import": "./src/schematic-editor_ui.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json"
   },
   "files": [
     "src",
+    "demo",
     "index.d.ts",
+    "ui.d.ts",
     "README.md",
     "CHANGELOG.md",
     "LICENSE"
@@ -26,12 +34,17 @@
     "openlibs",
     "esm",
     "browser",
+    "bootstrap",
+    "i18n",
     "schematic",
     "editor"
   ],
   "license": "MIT",
-  "author": "OpenLibsDev",
-  "homepage": "https://openlibs.dev/en/app/schematic-editor/",
+  "author": {
+    "name": "OpenLibs",
+    "url": "https://openlibs.dev"
+  },
+  "homepage": "https://openlibs.dev/en/lib/schematic-editor/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/OpenLibsDev/schematic-editor.git"
@@ -40,6 +53,26 @@
     "url": "https://github.com/OpenLibsDev/schematic-editor/issues"
   },
   "dependencies": {
-    "@openlibsdev/diagram-editor": "^1.0.0"
+    "@openlibsdev/diagram-editor": "^1.1.0"
+  },
+  "peerDependencies": {
+    "bootstrap": "^5.3.0",
+    "chart.js": "^4.4.1",
+    "jspdf": "^4.2.1",
+    "jszip": "^3.10.1"
+  },
+  "peerDependenciesMeta": {
+    "bootstrap": {
+      "optional": true
+    },
+    "chart.js": {
+      "optional": true
+    },
+    "jspdf": {
+      "optional": true
+    },
+    "jszip": {
+      "optional": true
+    }
   }
 }

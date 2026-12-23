@@ -1,0 +1,4 @@
+{
+ "h1": "Edytor schematów",
+ "lead": "Rysuj schematy elektryczne i układy logiczne bezpośrednio w przeglądarce: elementy z wyprowadzeniami, przewody z załamaniami i węzłami, oznaczenia i wartości, etykiety sieci i symbole zasilania, sprawdzanie reguł elektrycznych, wykaz elementów, eksport do PNG, SVG i PDF. Symuluje też układy (ngspice i logika), rysuje ramkę GOST lub ISO z tabliczką i zapisuje schematy KiCada. Schematy zostają na Twoim urządzeniu."
+}

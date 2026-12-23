@@ -1,0 +1,4 @@
+{
+ "h1": "Schematic editor",
+ "lead": "Draw electrical schematics and logic circuits right in your browser: components with pins, wires with bends and junctions, references and values, net labels and power symbols, an electrical rules check, a parts list, export to PNG, SVG and PDF. It also simulates circuits (ngspice and logic), draws a GOST or ISO frame with a title block and saves KiCad schematics. Your schematics stay on your device."
+}

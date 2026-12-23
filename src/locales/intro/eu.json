@@ -1,0 +1,4 @@
+{
+ "h1": "Eskema-editorea",
+ "lead": "Marraztu eskema elektrikoak eta zirkuitu logikoak zuzenean nabigatzailean: hankadun osagaiak, tolestura eta lotunedun hariak, erreferentziak eta balioak, sare-etiketak eta elikadura-ikurrak, arau elektrikoen egiaztapena, osagaien zerrenda, PNG, SVG eta PDF esportazioa. Zirkuituak ere simulatzen ditu (ngspice eta logika), GOST edo ISO markoa epigrafearekin marrazten du eta KiCad eskemak gordetzen ditu. Zure eskemak zure gailuan geratzen dira."
+}
