@@ -12,7 +12,7 @@
 <template data-extends="@openlibsdev/diagram-editor/src/diagram-editor_tpl.html"></template>
 
 <template data-block="result">
-  <div class="d-flex flex-nowrap align-items-center gap-2 mb-2">
+  <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
     <div class="btn-group flex-fill flex-sm-grow-0" role="group" id="toolGroup">
       <button type="button" class="btn btn-sm btn-outline-secondary px-1 px-sm-2 flex-fill flex-sm-grow-0" data-tool="select" data-i18n-title="tool.select" title="Select"><i class="bi bi-cursor" aria-hidden="true"></i><span class="d-none d-sm-inline ms-1" data-i18n="tool.select">Select</span></button>
       <button type="button" class="btn btn-sm btn-outline-secondary px-1 px-sm-2 flex-fill flex-sm-grow-0" data-tool="wire" data-i18n-title="tool.wire" title="Wire"><i class="bi bi-pencil" aria-hidden="true"></i><span class="d-none d-sm-inline ms-1" data-i18n="tool.wire">Wire</span></button>
@@ -437,10 +437,10 @@
 
             <div id="bgBlock"></div>
           </div>
-          <div class="col-6">
+          <div class="col-6 ol-col-narrow">
             <div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="grid" data-page="grid"><label class="form-check-label small" for="grid" data-i18n="lbl.grid">Grid</label></div>
           </div>
-          <div class="col-6">
+          <div class="col-6 ol-col-narrow">
             <div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="snap" data-page="snap"><label class="form-check-label small" for="snap" data-i18n="lbl.snap">Snap to grid</label></div>
           </div>
           <div class="col-12">
