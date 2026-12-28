@@ -32,12 +32,19 @@
   },
   "keywords": [
     "openlibs",
-    "esm",
     "browser",
-    "bootstrap",
-    "i18n",
+    "esm",
     "schematic",
-    "editor"
+    "schematic-editor",
+    "electronics",
+    "circuit",
+    "eda",
+    "spice",
+    "kicad",
+    "netlist",
+    "simulation",
+    "bootstrap",
+    "i18n"
   ],
   "license": "MIT",
   "author": {
