@@ -116,6 +116,7 @@ Some files are loaded only when they are needed (`@imagemagick/magick-wasm`, `@i
 - `SchematicEditor.busMembers(name)` — Signals a bus name stands for: "D[0..7]" → D0…D7, "{SDA SCL}" → SDA, SCL; null when it is not a bus name.
 - `SchematicEditor.buses(x)` — Buses of a project: [{page, edge, name, members, used}].
 - `SchematicEditor.clone(d)` — Deep copy of a diagram.
+- `SchematicEditor.colorsOf(d, it, opts)` — The colors a shape or line is really drawn with: the "auto" ones worked out for its page — fill, stroke, text color and the color under its text.
 - `SchematicEditor.components(x)` — Components of a project, one row per designator, sorted (R1, R2, R10).
 - `SchematicEditor.contents(d, c)` — Shapes lying inside a container.
 - `SchematicEditor.createDiagram()` — Creates an empty diagram.
@@ -209,6 +210,7 @@ Some files are loaded only when they are needed (`@imagemagick/magick-wasm`, `@i
 - `SchematicEditor.setRefText(fn)` — Sets a function that formats designators in labels.
 - `SchematicEditor.setSheetProject(x, labels)` — Sets the project and the texts of the forms the drawing frame and title block are drawn with.
 - `SchematicEditor.setStyle(x, style)` — Sets the designation style of the whole project: IEC or GOST.
+- `SchematicEditor.setTheme(o)` — Sets the color a transparent page is seen on — the light or dark background of your page: setTheme({ surface: "#212529" }). The "auto" colors follow it.
 - `SchematicEditor.setUnit(x, n, unit)` — Makes a node another unit of its package; the unit that was there takes its place.
 - `SchematicEditor.sheetBox(sh)` — Box of a sheet in pixels, with its size in millimetres.
 - `SchematicEditor.sheetInner(sh)` — Inner frame of a sheet in millimetres.

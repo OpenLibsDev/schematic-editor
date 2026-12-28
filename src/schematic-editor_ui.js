@@ -21,7 +21,7 @@ import * as Sim from "./schematic-editor_simui.js";
 import * as Sym from "./schematic-editor_symui.js";
 import * as Sheet from "./schematic-editor_sheetui.js";
 
-const BUS_STYLE = { stroke: "#1d4ed8", strokeWidth: 5 }, WIRE_STYLE = { stroke: "#1f2937", strokeWidth: 2 };
+const BUS_STYLE = { stroke: "#1d4ed8", strokeWidth: 5 }, WIRE_STYLE = { stroke: "auto", strokeWidth: 2 };
 let N = null, ercOn = false, issues = [], netsOpen = false;
 
 const comp = (a) => { const n = a.selNodes(); return n.length === 1 && !a.selEdges().length && a.D.isComponent(n[0]) ? n[0] : null; };
@@ -257,7 +257,7 @@ async function kicadSchematic(a) {
     const day = new Date(), p2 = function (x) { return String(x).padStart(2, "0"); };
     const files = a.D.kicadSchematic(a.project, { name: "schematic", date: day.getFullYear() + "-" + p2(day.getMonth() + 1) + "-" + p2(day.getDate()),
         pageNames: a.project.pages.map(function (_, i) { return a.pageName(i); }), uuid: function () { return crypto.randomUUID(); } });
-    const symbols = files.reduce(function (s, f) { return s + (f.text.match(/^  \(symbol \(lib_id /gm) || []).length; }, 0);
+    const symbols = files.reduce(function (s, f) { return s + (f.text.match(/^ {2}\(symbol \(lib_id /gm) || []).length; }, 0);
     if (files.length === 1) a.saveFile(new Blob([files[0].text], { type: "text/plain" }), files[0].name);
     else {
         const JSZip = (await import("jszip")).default, zip = new JSZip();

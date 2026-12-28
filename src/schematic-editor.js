@@ -744,7 +744,7 @@ const SHEETS = { A4: [210, 297], A3: [297, 420], A2: [420, 594], A1: [594, 841] 
 const FRAMES = ["none", "gost", "iso"];
 const TB_FIELDS = ["title", "docName", "number", "org", "developer", "checker", "tcontrol", "ncontrol", "approver", "date", "lit", "mass", "scale",
     "docType", "status", "rev", "dept", "techRef", "lang"];
-const LINE_THICK = 2.4, LINE_THIN = 0.8, INK = "#000000";
+const LINE_THICK = 2.4, LINE_THIN = 0.8, INK_PAPER = "#000000";
 const sheetState = { project: null, labels: {} };
 function sheetOf(x) {
     const s = (x && x.extra && x.extra.sheet) || {}, f = {};
@@ -763,8 +763,10 @@ function sheetWorkArea(sh, first) {
     return { x: r.x1 * MM, y: r.y1 * MM, w: (r.x2 - r.x1) * MM, h: (r.y2 - r.y1 - tb) * MM };
 }
 /* ----- drawing primitives in millimetres ----- */
-function prim() {
-    const out = [];
+/* ink: the color of the lines and texts — black (the list of elements, a document of its own), or "auto" for the frame
+   on the drawing (DiagramEditor draws it black on a light page, light on a dark one) */
+function prim(ink) {
+    const out = [], INK = ink || INK_PAPER;
     return {
         out: out,
         line: (x1, y1, x2, y2, thick) => out.push({ type: "path", d: `M${x1 * MM} ${y1 * MM}L${x2 * MM} ${y2 * MM}`, fill: "none", stroke: INK, strokeWidth: thick ? LINE_THICK : LINE_THIN, cap: "square" }),
@@ -844,8 +846,8 @@ function isoBlock(P, x0, y0, L, f, sheet, sheets) {
     cell(165, W, 2, 4, L.isoSheet, sheet + "/" + sheets, true);
     cell(0, 30, 3, 4, L.isoDept, f.dept); cell(30, 60, 3, 4, L.isoTechRef, f.techRef); cell(60, 120, 3, 4, L.isoStatus, f.status); cell(120, 135, 3, 4, L.isoLang, f.lang); cell(135, 165, 3, 4, L.isoScale, f.scale);
 }
-function framePrims(sh, sheet, sheets, L, form) {
-    const P = prim(), s = sheetSize(sh), r = sheetInner(sh), f = sh.fields;
+function framePrims(sh, sheet, sheets, L, form, ink) {
+    const P = prim(ink), s = sheetSize(sh), r = sheetInner(sh), f = sh.fields;
     P.line(r.x1, r.y1, r.x2, r.y1, 1); P.line(r.x2, r.y1, r.x2, r.y2, 1); P.line(r.x2, r.y2, r.x1, r.y2, 1); P.line(r.x1, r.y2, r.x1, r.y1, 1);
     if (sh.frame === "iso") isoBlock(P, r.x2 - 180, r.y2 - 36, L, f, sheet, sheets);
     else {
@@ -860,7 +862,7 @@ function sheetDecor(d) {
     const x = sheetState.project; if (!x) return null;
     const sh = sheetOf(x); if (sh.frame === "none") return null;
     const pi = x.pages.findIndex((p) => p.diagram === d || (p.diagram.nodes === d.nodes && p.diagram.edges === d.edges)); if (pi < 0) return null;   // a copy for a picture keeps the arrays
-    return framePrims(sh, pi + 1, x.pages.length, sheetState.labels);
+    return framePrims(sh, pi + 1, x.pages.length, sheetState.labels, null, "auto");
 }
 D.setDecorations(sheetDecor);
 /* moves the drawing of every page into its frame's working area when it does not fit there; returns the pages moved */
@@ -2121,7 +2123,7 @@ function kicadImport(input, opts) {
             const end = (p) => { const s = !bus && spots[at(p[0], p[1])]; return s ? { v: s[0], pin: s[1] } : { v: { x: p[0], y: p[1] }, pin: -1 }; }, A = end(pts[0]), B = end(pts[pts.length - 1]);
             if (typeof A.v === "string" && A.v === B.v && A.pin === B.pin) return;
             if (!bus) laid.push({ pts: pts, A: A, B: B });
-            edges.push(Object.assign({ id: id("e"), from: A.v, to: B.v, fromPin: A.pin, toPin: B.pin, kind: "straight", startArrow: "none", endArrow: "none", points: bends.map((p) => ({ x: p[0], y: p[1] })) }, bus ? { bus: true, stroke: "#1d4ed8", strokeWidth: 5 } : { stroke: "#1f2937", strokeWidth: 2 }));
+            edges.push(Object.assign({ id: id("e"), from: A.v, to: B.v, fromPin: A.pin, toPin: B.pin, kind: "straight", startArrow: "none", endArrow: "none", points: bends.map((p) => ({ x: p[0], y: p[1] })) }, bus ? { bus: true, stroke: "#1d4ed8", strokeWidth: 5 } : { stroke: "auto", strokeWidth: 2 }));
         };
         segs.forEach((s) => { if (!s.used && isStop(s.a, s.bus)) addWire(chain(s, "a"), s.bus); });
         segs.forEach((s) => { if (!s.used && isStop(s.b, s.bus)) addWire(chain(s, "b"), s.bus); });

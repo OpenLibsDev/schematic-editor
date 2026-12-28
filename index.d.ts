@@ -101,6 +101,8 @@ declare const SchematicEditor: {
   readonly buses: (x?: any) => any;
   /** Deep copy of a diagram. */
   readonly clone: (d?: any) => any;
+  /** The colors a shape or line is really drawn with: the "auto" ones worked out for its page — fill, stroke, text color and the color under its text. */
+  readonly colorsOf: (d?: any, it?: any, opts?: any) => any;
   /** Components of a project, one row per designator, sorted (R1, R2, R10). */
   readonly components: (x?: any) => any;
   /** Shapes lying inside a container. */
@@ -287,6 +289,8 @@ declare const SchematicEditor: {
   readonly setSheetProject: (x?: any, labels?: any) => any;
   /** Sets the designation style of the whole project: IEC or GOST. */
   readonly setStyle: (x?: any, style?: any) => any;
+  /** Sets the color a transparent page is seen on — the light or dark background of your page: setTheme({ surface: "#212529" }). The "auto" colors follow it. */
+  readonly setTheme: (o?: any) => any;
   /** Makes a node another unit of its package; the unit that was there takes its place. */
   readonly setUnit: (x?: any, n?: any, unit?: any) => any;
   /** Box of a sheet in pixels, with its size in millimetres. */
